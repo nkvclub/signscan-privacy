@@ -50,6 +50,11 @@
   if (ios || android) first.classList.add("main");
   if (ios && APP_STORE_LIVE) first.parentNode.insertBefore(first, document.getElementById("play"));
   if (ru && android) first.parentNode.insertBefore(first, document.getElementById("play"));
+  // On a phone go straight to its store; ?stay keeps the page (the buttons stay as a fallback).
+  if ((ios || android) && !/[?&]stay/.test(location.search)) {
+    document.getElementById("foot").textContent = ru ? "Открываю магазин…" : "Opening the store…";
+    setTimeout(function () { location.href = first.href; }, 400);
+  }
 </script>
 </body>
 </html>
